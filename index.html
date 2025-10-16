@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Learning Zone</title>
+  <link rel="stylesheet" href="cssfiles/indexcss.css" />
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ✅ Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+      <img src="assets/logo.jpg" alt="Logo" class="logo">
+      <h1>SportsVerse</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="games.html">Games</a>
+        <a href="athelete.html">Athelete Stories</a>
+        <a href="basicrules.html">Rules</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="equipmentguide.html">Equipment Guide</a>
+      </nav>
+      <div class="auth-buttons">
+        <button class="btn login">Login</button>
+        <button class="btn register">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Explore the World of Sports</h1>
+      <p>Learn about sports history, rules, and legends through fun quizzes and visuals.</p>
+      <button class="btn explore-btn">Start Learning</button>
+    </div>
+    <img src="assets/sports_banner.jpg" alt="Sports Banner" class="hero-image">
+  </section>
+
+  <!-- ✅ Sports Info Section -->
+  <section class="sports-info">
+    <h2>Popular Sports</h2>
+    <div class="sports-grid">
+      <div class="sport-card">
+        <img src="assets/football.png" alt="Football">
+        <h3>Football</h3>
+        <p>Learn about the history, rules, and heroes of football.</p>
+      </div>
+      <div class="sport-card">
+        <img src="assets/basketball.png" alt="Basketball">
+        <h3>Basketball</h3>
+        <p>Discover legends and learn how basketball evolved.</p>
+      </div>
+      <div class="sport-card">
+        <img src="assets/cricket.png" alt="Cricket">
+        <h3>Cricket</h3>
+        <p>Understand cricket formats, records, and iconic players.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Quiz Section -->
+  <section class="quiz-section">
+    <h2>Test Your Knowledge!</h2>
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <h3>Football Quiz</h3>
+        <button class="btn start-btn"><a href="quizfiles/footballquiz.html">Start</a></button>
+      </div>
+      <div class="quiz-card">
+        <h3>Cricket Quiz</h3>
+        <button class="btn start-btn"><a href="quizfiles/cricketquiz.html">Start</a></button>
+      </div>
+      <div class="quiz-card">
+        <h3>Basketball Quiz</h3>
+        <button class="btn start-btn"><a href="quizfiles/basketballquiz.html">Start</a></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Sports News Section -->
+  <section class="sports-news">
+    <h2>Latest Sports News</h2>
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <!-- News slides will be added dynamically -->
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Sports Learning Zone | Made with ❤️ by Vignesh</p>
+  </footer>
+
+  <!-- ✅ Script for Fetching Sports News -->
+  <script>
+  const API_KEY = "82dc9fbfb4144778bfc9d58c7405ae5f";
+  const swiperWrapper = document.querySelector('.swiper-wrapper');
+
+  async function fetchSportsNews() {
+    const res = await fetch(`https://newsapi.org/v2/top-headlines?category=sports&language=en&pageSize=6&apiKey=${API_KEY}`);
+    const data = await res.json();
+    swiperWrapper.innerHTML = '';
+
+    data.articles.forEach(a => {
+      const slide = document.createElement('div');
+      slide.classList.add('swiper-slide');
+      slide.innerHTML = `
+        <div class="news-card">
+          <img src="${a.urlToImage || 'https://via.placeholder.com/400x200'}" alt="News">
+          <h3>${a.title}</h3>
+          <a href="${a.url}" target="_blank">Read More</a>
+        </div>
+      `;
+      swiperWrapper.appendChild(slide);
+    });
+
+    new Swiper('.swiper', {
+      loop: true,
+      slidesPerView: 1,
+      spaceBetween: 20,
+      autoplay: { delay: 3500 },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', fetchSportsNews);
+  </script>
+
+</body>
+</html>
